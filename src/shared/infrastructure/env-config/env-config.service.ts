@@ -7,9 +7,9 @@ export class EnvConfigService implements EnvConfig {
   constructor(private configService: ConfigService) {}
 
   getAppPort(): number {
-    return this.configService.get<number>('PORT') || 3000;
+    return this.configService.get<number>('PORT') ?? 3000;
   }
   getNodeEnv(): string {
-    return this.configService.get<string>('NODE_ENV') || 'development';
+    return this.configService.get<string>('NODE_ENV') ?? 'development';
   }
 }
